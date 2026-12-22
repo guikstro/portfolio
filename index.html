@@ -419,6 +419,16 @@ em,.hero h1 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-
 @media (prefers-reduced-motion:reduce){.ch.on,.ch.viz{animation:none}}
 .cab h2 .palavra{display:inline-block;white-space:nowrap}
 
+/* como contratar: as perguntas de quem vai comprar */
+.duvidas>div{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:baseline;padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid var(--linha)}
+.duvidas dt{font:500 clamp(24px,2.7vw,42px)/1.1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.duvidas dd{margin:0;font-size:var(--fs-lead);line-height:1.5;color:var(--cinza);max-width:46ch}
+.duvidas dd b{color:var(--osso);font-weight:500}
+.duvidas__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(20px,2.6vw,36px)}
+.duvidas__ver{font-size:16px;padding:8px 0;color:var(--osso);text-decoration:underline;text-decoration-color:var(--linha2);text-underline-offset:5px}
+.duvidas__ver:hover{text-decoration-color:var(--osso)}
+@media (max-width:860px){.duvidas>div{grid-template-columns:1fr;row-gap:10px}.duvidas dd{font-size:17px}}
+
 /* destaque dos títulos: roxo mais escuro */
 .cab h2 em,.hero h1 em,.frase__texto em,.caps__letra em{color:#7d6cf2}
 </style>
@@ -547,6 +557,27 @@ em,.hero h1 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-
           <li>Tecnologia<span>Sites, jogos e o site do estúdio</span></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="contratar" aria-labelledby="cn-t">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <h2 id="cn-t" class="rastro d1">Precisa de um site?<br>Funciona <em>assim.</em></h2>
+        <p class="lead rastro d2">Pode ser o site inteiro da marca, uma página para os seus anúncios ou um biolink. <b>Você fala direto comigo</b>, da primeira conversa até o site no ar.</p>
+      </div>
+    </div>
+    <dl class="duvidas">
+      <div class="rastro"><dt>O que eu recebo?</dt><dd>Desenho, textos e o site pronto para celular e computador, com o caminho até o seu WhatsApp já resolvido.</dd></div>
+      <div class="rastro"><dt>Como começa?</dt><dd>Com uma conversa. Você me conta o que vende, para quem e o que não funciona hoje.</dd></div>
+      <div class="rastro"><dt>O que você precisa de mim?</dt><dd>Sua marca, fotos se tiver, e alguém que possa aprovar. O que faltar a gente resolve no caminho.</dd></div>
+      <div class="rastro"><dt>Quando fica pronto e quanto custa?</dt><dd><b>Em até 5 dias</b>, com o seu material em mãos. O valor depende do tamanho do site, e você recebe por escrito antes de começar.</dd></div>
+    </dl>
+    <div class="duvidas__acoes rastro">
+      <button type="button" class="botao" id="quero-site">Quero um site</button>
+      <button type="button" class="duvidas__ver" data-abre="moopy">Ver o site que fiz para a Moopy</button>
     </div>
   </div>
 </section>
@@ -873,6 +904,7 @@ c*=smoothstep(1.2,.2,length((uv-vec2(.5,.5))*vec2(1.,1.3)));gl_FragColor=vec4(c,
   zBtn.addEventListener('click', () => zAbre(zLista.hidden));
   zOpts.forEach((o, k) => { o.addEventListener('click', () => zEscolhe(o)); o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zEscolhe(o); } else if (e.key === 'ArrowDown') { e.preventDefault(); (zOpts[k + 1] || zOpts[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (zOpts[k - 1] || zOpts.at(-1)).focus(); } else if (e.key === 'Escape') { zAbre(false); zBtn.focus(); } }); });
   document.addEventListener('click', e => { if (!zLista.hidden && !e.target.closest('#zap-menu')) zAbre(false); });
+  $('#quero-site').addEventListener('click', () => { zEscolhe(zOpts[0]); $('#contato').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' }); zMarca.focus({ preventScroll: true }); });
   zMarca.addEventListener('input', () => { zMarca.size = Math.max(11, zMarca.value.length + 1); });
   $('#zap-enviar').addEventListener('click', () => { const marca = zMarca.value.trim() || 'minha marca'; window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi Guilherme, vim pelo seu portfólio. Preciso de ${zTxt.textContent} para a ${marca}.`)}`, '_blank', 'noopener'); });
 
